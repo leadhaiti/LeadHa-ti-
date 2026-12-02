@@ -1,21 +1,817 @@
 
-<form id="registrationForm">
-  <label for="fullName">Non konplè</label>
-  <input id="fullName" required placeholder="Ekri non ou">
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102443">
+<meta name="description" content="LEADHAÏTI - LEAD TRAINING CENTER">
+<link rel="manifest" href="./manifest.json">
+<title>LEADHAÏTI - LEAD TRAINING CENTER</title>
 
-  <label for="email">Email</label>
-  <input id="email" type="email" required placeholder="Email">
+<style>
+:root {
+  --navy:#102443;
+  --navy2:#254c79;
+  --gold:#d4af37;
+  --bg:#f3f5fa;
+  --white:#fff;
+  --ink:#17243b;
+  --muted:#66758b;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  padding-bottom:75px;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  border-bottom:4px solid var(--gold);
+}
+header h1 {color:var(--gold);letter-spacing:3px;margin:5px}
+header p {letter-spacing:2px}
+.lang {max-width:240px;margin:15px auto}
+.wrap {max-width:760px;margin:auto;padding:15px}
+.hero,.card {
+  background:white;
+  padding:20px;
+  margin:15px 0;
+  border-radius:16px;
+  border-left:5px solid var(--gold);
+  box-shadow:0 5px 15px #10244312;
+}
+.hero {
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;
+  border:0;
+}
+.hero h2 {color:var(--gold)}
+h2,h3 {color:var(--navy)}
+p {line-height:1.6}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+}
+.tile {
+  background:white;
+  padding:16px;
+  border-radius:13px;
+  border:1px solid #e3e8f0;
+}
+.tile b {display:block;color:var(--navy);margin-bottom:8px}
+.muted {color:var(--muted);font-size:14px}
+button {
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:bold;
+  border:0;
+  border-radius:10px;
+  padding:13px 18px;
+  margin:5px 2px;
+  cursor:pointer;
+}
+button:disabled {opacity:.5;cursor:wait}
+input,select {
+  display:block;
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd5e2;
+  border-radius:9px;
+  margin:7px 0 15px;
+  background:white;
+  font-size:15px;
+}
+label {font-weight:bold;color:var(--navy)}
+.notice {
+  background:#fff8e7;
+  border:1px solid #f0d98e;
+  border-radius:10px;
+  padding:13px;
+  font-size:14px;
+}
+.success {
+  background:#e6f6eb;
+  color:#176333;
+  padding:13px;
+  border-radius:10px;
+}
+.error {
+  background:#ffeded;
+  color:#9b2020;
+  padding:13px;
+  border-radius:10px;
+}
+.lesson {
+  padding:13px 0;
+  border-bottom:1px solid #e5e9ef;
+}
+.tag {
+  display:inline-block;
+  background:#fff4d6;
+  color:#725800;
+  padding:5px 9px;
+  border-radius:8px;
+  font-size:12px;
+}
+.nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-around;
+  background:white;
+  border-top:2px solid var(--gold);
+  padding:13px 3px;
+  z-index:10;
+}
+.nav a {
+  color:var(--navy);
+  text-decoration:none;
+  font-size:12px;
+  text-align:center;
+}
+footer {
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(min-width:600px) {
+  .wrap {padding:22px}
+}
+</style>
+</head>
 
-  <label for="phone">Telefòn</label>
-  <input id="phone" required type="tel" placeholder="Telefòn">
+<body>
 
-  <label for="address">Adrès</label>
-  <input id="address" required placeholder="Adrès ou">
+<header>
+  <h1>LEADHAÏTI</h1>
+  <p>LEAD TRAINING CENTER</p>
 
-  <label for="courseSelect">Kou</label>
-  <select id="courseSelect" required>
-    <option value="">Chwazi kou</option>
-  </select>
+  <div class="lang">
+    <label for="language" id="langLabel">Chwazi lang</label>
+    <select id="language">
+      <option value="ht">Kreyòl</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+    </select>
+  </div>
+</header>
 
-  <button type="submit">Soumèt</button>
-</form>
+<main class="wrap">
+
+<section class="hero" id="home">
+  <h2 data-i="welcome">Byenveni nan LEADHAÏTI</h2>
+  <p data-i="intro">Aprann nouvo konpetans, suiv kou ou epi prepare avni ou.</p>
+  <button onclick="goTo('registration')" data-i="registerBtn">Enskri</button>
+</section>
+
+<h2 data-i="services">Sèvis etidyan</h2>
+
+<div class="grid">
+  <div class="tile">
+    <b data-i="online">📚 Kou an liy</b>
+    <span class="muted" data-i="onlineDesc">Leson, dokiman ak videyo.</span>
+  </div>
+  <div class="tile">
+    <b data-i="exams">📝 Egzamen</b>
+    <span class="muted" data-i="examDesc">Egzèsis ak evalyasyon.</span>
+  </div>
+  <div class="tile">
+    <b data-i="progress">🎓 Pwogrè</b>
+    <span class="muted" data-i="progressDesc">Swiv avansman etid ou.</span>
+  </div>
+  <div class="tile">
+    <b data-i="announcements">📢 Anons</b>
+    <span class="muted" data-i="news">Nouvèl ak aktivite.</span>
+  </div>
+</div>
+
+<h2 id="courses" data-i="courses">Kou nou yo</h2>
+
+<div class="grid">
+  <div class="tile">
+    <b>English</b>
+    <span class="muted" data-i="englishDesc">Fòmasyon anglè</span>
+  </div>
+  <div class="tile">
+    <b>Español</b>
+    <span class="muted" data-i="spanishDesc">Fòmasyon panyòl</span>
+  </div>
+  <div class="tile">
+    <b>Auto-école</b>
+    <span class="muted" data-i="drivingDesc">Fòmasyon kondwi</span>
+  </div>
+  <div class="tile">
+    <b data-i="eco">Atelye ekolojik</b>
+    <span class="muted" data-i="ecoDesc">Resiklaj ak anviwònman</span>
+  </div>
+  <div class="tile">
+    <b>Climatisation</b>
+    <span class="muted" data-i="acDesc">Enstalasyon ak antretyen</span>
+  </div>
+  <div class="tile">
+    <b>Carrelage</b>
+    <span class="muted" data-i="tileDesc">Poze mozayik</span>
+  </div>
+  <div class="tile">
+    <b>ASL Academy</b>
+    <span class="tag" data-i="new">Nouvo pwogram</span>
+    <p class="muted" data-i="aslDesc">American Sign Language</p>
+    <button onclick="goTo('asl')" data-i="viewASL">Gade ASL</button>
+  </div>
+</div>
+
+<section class="card" id="asl">
+  <h2>🤟 ASL Academy</h2>
+  <p data-i="aslInfo">
+    Aprann American Sign Language etap pa etap.
+  </p>
+  <p class="muted" data-i="aslPlan">
+    Pwogram debitan: 30 leson planifye.
+  </p>
+  <h3 data-i="modules">Modil</h3>
+  <div id="lessonList"></div>
+</section>
+
+<section class="card" id="registration">
+  <h2 data-i="studentReg">🧑‍🎓 Enskripsyon etidyan</h2>
+
+  <div id="formMessage" aria-live="polite"></div>
+
+  <form id="registrationForm">
+
+    <label for="fullName" data-i="fullName">Non konplè</label>
+    <input id="fullName" required maxlength="150"
+      autocomplete="name" placeholder="Ekri non ou">
+
+    <label for="email">Email</label>
+    <input id="email" type="email" required maxlength="150"
+      autocomplete="email" placeholder="Email">
+
+    <label for="phone" data-i="phone">Telefòn</label>
+    <input id="phone" type="tel" required maxlength="30"
+      autocomplete="tel" placeholder="Telefòn">
+
+    <label for="address" data-i="address">Adrès</label>
+    <input id="address" required maxlength="250"
+      autocomplete="street-address" placeholder="Adrès ou">
+
+    <label for="courseSelect" data-i="course">Fòmasyon</label>
+    <select id="courseSelect" required>
+      <option value="" data-i="chooseCourse">Chwazi kou</option>
+    </select>
+
+    <button type="submit" id="submitBtn" data-i="submit">
+      Soumèt
+    </button>
+  </form>
+
+  <p class="muted" data-i="privacy">
+    Enfòmasyon yo sèvi pou trete enskripsyon ou.
+  </p>
+</section>
+
+<section class="card" id="payments">
+  <h2 data-i="paymentTitle">💳 Peman</h2>
+  <p data-i="paymentInfo">
+    Metòd prevwa: MonCash, NatCash ak transfè UNIBANK.
+  </p>
+  <div class="notice" data-i="paymentNotice">
+    Peman yo poko konekte. Administrasyon an dwe verifye yo manyèlman.
+  </div>
+</section>
+
+<section class="card" id="login">
+  <h2 data-i="loginTitle">🔐 Aksè etidyan</h2>
+  <p data-i="loginInfo">
+    Espas koneksyon sekirize a poko aktive.
+  </p>
+</section>
+
+<section class="card" id="contact">
+  <h2 data-i="contactTitle">Kontakte LEADHAÏTI</h2>
+  <p>Email: leadhaiti75@gmail.com</p>
+  <p>Telefòn: +509 40 10 12 13</p>
+  <p>Telefòn: +509 34 28 17 64</p>
+  <p>Klersin 22, Tabarre, Ayiti</p>
+</section>
+
+<footer>
+  LEADHAÏTI – LEAD TRAINING CENTER
+  <p>© 2026 LEADHAÏTI</p>
+</footer>
+
+</main>
+
+<nav class="nav">
+  <a href="#home" data-i="navHome">⌂ Akèy</a>
+  <a href="#courses" data-i="navCourses">📚 Kou</a>
+  <a href="#asl">🤟 ASL</a>
+  <a href="#payments" data-i="navPayments">💳 Peman</a>
+  <a href="#login" data-i="navAccess">👤 Aksè</a>
+</nav>
+
+<script>
+
+// ====================================
+// SUPABASE CONFIGURATION
+// ====================================
+
+const SUPABASE_URL =
+"https://ocjsngsekmgcjbwaqroh.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_sqzCPGRC6ZZ-ohYTjj5VvA_LJl8FJf4";
+
+const API_HEADERS = {
+  apikey: SUPABASE_KEY,
+  Authorization: "Bearer " + SUPABASE_KEY
+};
+
+// ====================================
+// LANGUAGE TRANSLATIONS
+// ====================================
+
+const T = {
+
+ht: {
+langLabel:"Chwazi lang",
+welcome:"Byenveni nan LEADHAÏTI",
+intro:"Aprann nouvo konpetans, suiv kou ou epi prepare avni ou.",
+registerBtn:"Enskri",
+services:"Sèvis etidyan",
+online:"📚 Kou an liy",
+onlineDesc:"Leson, dokiman ak videyo.",
+exams:"📝 Egzamen",
+examDesc:"Egzèsis ak evalyasyon.",
+progress:"🎓 Pwogrè",
+progressDesc:"Swiv avansman etid ou.",
+announcements:"📢 Anons",
+news:"Nouvèl ak aktivite.",
+courses:"Kou nou yo",
+englishDesc:"Fòmasyon anglè",
+spanishDesc:"Fòmasyon panyòl",
+drivingDesc:"Fòmasyon kondwi",
+eco:"Atelye ekolojik",
+ecoDesc:"Resiklaj ak anviwònman",
+acDesc:"Enstalasyon ak antretyen",
+tileDesc:"Poze mozayik",
+new:"Nouvo pwogram",
+aslDesc:"American Sign Language",
+viewASL:"Gade ASL",
+aslInfo:"Aprann American Sign Language etap pa etap. ASL diferan ak lang siy ayisyen an (LSH).",
+aslPlan:"Pwogram debitan: 30 leson planifye.",
+modules:"Modil",
+studentReg:"🧑‍🎓 Enskripsyon etidyan",
+fullName:"Non konplè",
+phone:"Telefòn",
+address:"Adrès",
+course:"Fòmasyon",
+chooseCourse:"Chwazi kou",
+submit:"Soumèt",
+privacy:"Enfòmasyon yo sèvi pou trete enskripsyon ou.",
+paymentTitle:"💳 Peman",
+paymentInfo:"Metòd prevwa: MonCash, NatCash ak transfè UNIBANK.",
+paymentNotice:"Peman yo poko konekte. Administrasyon an dwe verifye yo manyèlman.",
+loginTitle:"🔐 Aksè etidyan",
+loginInfo:"Espas koneksyon sekirize a poko aktive.",
+contactTitle:"Kontakte LEADHAÏTI",
+navHome:"⌂ Akèy",
+navCourses:"📚 Kou",
+navPayments:"💳 Peman",
+navAccess:"👤 Aksè",
+loading:"Ap chaje fòmasyon yo...",
+loadError:"Nou pa kapab chaje fòmasyon yo. Eseye ankò.",
+sending:"Ap voye...",
+success:"Felisitasyon! Enskripsyon ou anrejistre avèk siksè.",
+error:"Enskripsyon an pa reyisi: ",
+noCourses:"Pa gen fòmasyon disponib pou kounye a."
+},
+
+en: {
+langLabel:"Choose language",
+welcome:"Welcome to LEADHAÏTI",
+intro:"Learn new skills, take your courses, and prepare for your future.",
+registerBtn:"Register",
+services:"Student services",
+online:"📚 Online courses",
+onlineDesc:"Lessons, documents and videos.",
+exams:"📝 Exams",
+examDesc:"Exercises and assessments.",
+progress:"🎓 Progress",
+progressDesc:"Track your learning progress.",
+announcements:"📢 Announcements",
+news:"News and activities.",
+courses:"Our training programs",
+englishDesc:"English training",
+spanishDesc:"Spanish training",
+drivingDesc:"Driving training",
+eco:"Ecological workshop",
+ecoDesc:"Recycling and environment",
+acDesc:"Installation and maintenance",
+tileDesc:"Tile installation",
+new:"New program",
+aslDesc:"American Sign Language",
+viewASL:"View ASL",
+aslInfo:"Learn American Sign Language step by step. ASL differs from Haitian Sign Language (LSH).",
+aslPlan:"Beginner program: 30 planned lessons.",
+modules:"Modules",
+studentReg:"🧑‍🎓 Student registration",
+fullName:"Full name",
+phone:"Phone",
+address:"Address",
+course:"Training program",
+chooseCourse:"Choose a course",
+submit:"Submit",
+privacy:"Your information is used to process your registration.",
+paymentTitle:"💳 Payments",
+paymentInfo:"Planned methods: MonCash, NatCash and UNIBANK transfer.",
+paymentNotice:"Payments are not connected yet. The administration must verify them manually.",
+loginTitle:"🔐 Student access",
+loginInfo:"Secure student login is not active yet.",
+contactTitle:"Contact LEADHAÏTI",
+navHome:"⌂ Home",
+navCourses:"📚 Courses",
+navPayments:"💳 Payments",
+navAccess:"👤 Access",
+loading:"Loading training programs...",
+loadError:"Unable to load programs. Please try again.",
+sending:"Sending...",
+success:"Congratulations! Your registration was saved successfully.",
+error:"Registration failed: ",
+noCourses:"No training programs are currently available."
+},
+
+fr: {
+langLabel:"Choisir la langue",
+welcome:"Bienvenue sur LEADHAÏTI",
+intro:"Apprenez de nouvelles compétences et préparez votre avenir.",
+registerBtn:"S'inscrire",
+services:"Services étudiants",
+online:"📚 Cours en ligne",
+onlineDesc:"Leçons, documents et vidéos.",
+exams:"📝 Examens",
+examDesc:"Exercices et évaluations.",
+progress:"🎓 Progression",
+progressDesc:"Suivez votre progression.",
+announcements:"📢 Annonces",
+news:"Actualités et activités.",
+courses:"Nos formations",
+englishDesc:"Formation en anglais",
+spanishDesc:"Formation en espagnol",
+drivingDesc:"Formation à la conduite",
+eco:"Atelier écologique",
+ecoDesc:"Recyclage et environnement",
+acDesc:"Installation et entretien",
+tileDesc:"Pose de carrelage",
+new:"Nouveau programme",
+aslDesc:"American Sign Language",
+viewASL:"Voir ASL",
+aslInfo:"Apprenez l'American Sign Language étape par étape. L'ASL diffère de la langue des signes haïtienne (LSH).",
+aslPlan:"Programme débutant : 30 leçons prévues.",
+modules:"Modules",
+studentReg:"🧑‍🎓 Inscription étudiant",
+fullName:"Nom complet",
+phone:"Téléphone",
+address:"Adresse",
+course:"Formation",
+chooseCourse:"Choisir une formation",
+submit:"Envoyer",
+privacy:"Vos informations servent à traiter votre inscription.",
+paymentTitle:"💳 Paiements",
+paymentInfo:"Méthodes prévues : MonCash, NatCash et virement UNIBANK.",
+paymentNotice:"Les paiements ne sont pas encore connectés. L'administration doit les vérifier manuellement.",
+loginTitle:"🔐 Accès étudiant",
+loginInfo:"La connexion sécurisée n'est pas encore activée.",
+contactTitle:"Contacter LEADHAÏTI",
+navHome:"⌂ Accueil",
+navCourses:"📚 Cours",
+navPayments:"💳 Paiements",
+navAccess:"👤 Accès",
+loading:"Chargement des formations...",
+loadError:"Impossible de charger les formations.",
+success:"Félicitations ! Votre inscription a été enregistrée.",
+error:"Échec de l'inscription : ",
+noCourses:"Aucune formation disponible actuellement."
+},
+
+es: {
+langLabel:"Elegir idioma",
+welcome:"Bienvenido a LEADHAÏTI",
+intro:"Aprende nuevas habilidades y prepara tu futuro.",
+registerBtn:"Inscribirse",
+services:"Servicios estudiantiles",
+online:"📚 Cursos en línea",
+onlineDesc:"Lecciones, documentos y videos.",
+exams:"📝 Exámenes",
+examDesc:"Ejercicios y evaluaciones.",
+progress:"🎓 Progreso",
+progressDesc:"Sigue tu progreso.",
+announcements:"📢 Avisos",
+news:"Noticias y actividades.",
+courses:"Nuestros cursos",
+englishDesc:"Formación en inglés",
+spanishDesc:"Formación en español",
+drivingDesc:"Formación de conducción",
+eco:"Taller ecológico",
+ecoDesc:"Reciclaje y medio ambiente",
+acDesc:"Instalación y mantenimiento",
+tileDesc:"Colocación de azulejos",
+new:"Nuevo programa",
+aslDesc:"American Sign Language",
+viewASL:"Ver ASL",
+aslInfo:"Aprende American Sign Language paso a paso. ASL es diferente de la lengua de señas haitiana (LSH).",
+aslPlan:"Programa inicial: 30 lecciones planificadas.",
+modules:"Módulos",
+studentReg:"🧑‍🎓 Inscripción de estudiantes",
+fullName:"Nombre completo",
+phone:"Teléfono",
+address:"Dirección",
+course:"Curso",
+chooseCourse:"Elegir curso",
+submit:"Enviar",
+privacy:"Tus datos se utilizan para procesar tu inscripción.",
+paymentTitle:"💳 Pagos",
+paymentInfo:"Métodos previstos: MonCash, NatCash y transferencia UNIBANK.",
+paymentNotice:"Los pagos aún no están conectados. La administración debe verificarlos manualmente.",
+loginTitle:"🔐 Acceso estudiante",
+loginInfo:"El acceso seguro aún no está activo.",
+contactTitle:"Contactar LEADHAÏTI",
+navHome:"⌂ Inicio",
+navCourses:"📚 Cursos",
+navPayments:"💳 Pagos",
+navAccess:"👤 Acceso",
+loading:"Cargando cursos...",
+loadError:"No se pudieron cargar los cursos.",
+success:"¡Felicitaciones! Tu inscripción se guardó correctamente.",
+error:"Error de inscripción: ",
+noCourses:"No hay cursos disponibles actualmente."
+}
+
+};
+
+// ====================================
+// ASL MODULES
+// ====================================
+
+const modules = [
+["Modil 1 — Alfabè ASL","Leson 1–5: A–Z, fingerspelling, eple non."],
+["Modil 2 — Chif","Leson 6–8: 1–20, laj, lè ak kantite."],
+["Modil 3 — Salitasyon","Leson 9–12: hello, goodbye, please, thank you."],
+["Modil 4 — Fanmi","Leson 13–15: family, mother, father, friend."],
+["Modil 5 — Lavi chak jou","Leson 16–20: manje, kay, lekòl, travay."],
+["Modil 6 — Kesyon","Leson 21–25: who, what, where, why, how."],
+["Modil 7 — Gramè ak pratik","Leson 26–30: ekspresyon vizaj, estrikti ak dyalòg."]
+];
+
+const lessonList = document.getElementById("lessonList");
+
+modules.forEach(m => {
+  const d = document.createElement("div");
+  d.className = "lesson";
+
+  const b = document.createElement("b");
+  b.textContent = m[0];
+
+  const p = document.createElement("p");
+  p.className = "muted";
+  p.textContent = m[1];
+
+  const tag = document.createElement("span");
+  tag.className = "tag";
+  tag.textContent = "Kontni planifye";
+
+  d.append(b,p,tag);
+  lessonList.appendChild(d);
+});
+
+// ====================================
+// LANGUAGE SYSTEM
+// ====================================
+
+let lang = "ht";
+
+function setLang(next) {
+  if (!T[next]) next = "ht";
+
+  lang = next;
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const key = el.dataset.i;
+    if (T[lang][key]) {
+      el.textContent = T[lang][key];
+    }
+  });
+
+  document.getElementById("langLabel").textContent =
+    T[lang].langLabel;
+
+  document.getElementById("language").value = lang;
+
+  try {
+    localStorage.setItem("leadhaiti_language",lang);
+  } catch(e) {}
+}
+
+document.getElementById("language").addEventListener(
+  "change",
+  e => setLang(e.target.value)
+);
+
+let savedLanguage = "ht";
+
+try {
+  savedLanguage =
+    localStorage.getItem("leadhaiti_language") || "ht";
+} catch(e) {}
+
+setLang(savedLanguage);
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+// ====================================
+// LOAD REAL FORMATIONS FROM SUPABASE
+// ====================================
+
+async function loadFormations() {
+
+  const select = document.getElementById("courseSelect");
+
+  select.innerHTML =
+    `<option value="">${T[lang].loading}</option>`;
+
+  try {
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/formations?select=id,nom&order=nom.asc`,
+      {
+        method:"GET",
+        headers:API_HEADERS
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const formations = await response.json();
+
+    select.innerHTML =
+      `<option value="">${T[lang].chooseCourse}</option>`;
+
+    if (!formations.length) {
+      select.innerHTML =
+        `<option value="">${T[lang].noCourses}</option>`;
+      return;
+    }
+
+    formations.forEach(f => {
+      const option = document.createElement("option");
+      option.value = f.nom;
+      option.textContent = f.nom;
+      select.appendChild(option);
+    });
+
+  } catch(error) {
+
+    console.error("Supabase formations:",error);
+
+    select.innerHTML =
+      `<option value="">${T[lang].loadError}</option>`;
+  }
+}
+
+// ====================================
+// STUDENT REGISTRATION - SUPABASE RPC
+// ====================================
+
+document.getElementById("registrationForm")
+.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  const form = this;
+  const button = document.getElementById("submitBtn");
+  const message = document.getElementById("formMessage");
+
+  const data = {
+    p_nom_complet:
+      document.getElementById("fullName").value.trim(),
+
+    p_email:
+      document.getElementById("email").value.trim(),
+
+    p_telephone:
+      document.getElementById("phone").value.trim(),
+
+    p_adresse:
+      document.getElementById("address").value.trim(),
+
+    p_formation_nom:
+      document.getElementById("courseSelect").value
+  };
+
+  if (Object.values(data).some(value => !value)) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = T[lang].sending;
+  message.innerHTML = "";
+
+  try {
+
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/rpc/inscrire_etudiant`,
+      {
+        method:"POST",
+        headers:{
+          ...API_HEADERS,
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify(data)
+      }
+    );
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(
+        result.message ||
+        result.details ||
+        result.hint ||
+        "HTTP " + response.status
+      );
+    }
+
+    if (!result.success) {
+      throw new Error("Enskripsyon an pa konfime.");
+    }
+
+    message.innerHTML =
+      `<div class="success">${T[lang].success}</div>`;
+
+    form.reset();
+
+    window.scrollTo({
+      top:document.getElementById("registration").offsetTop - 20,
+      behavior:"smooth"
+    });
+
+  } catch(error) {
+
+    console.error("Registration error:",error);
+
+    message.innerHTML =
+      `<div class="error">${T[lang].error}${
+        String(error.message).replace(/[&<>"']/g, c => ({
+          "&":"&amp;",
+          "<":"&lt;",
+          ">":"&gt;",
+          '"':"&quot;",
+          "'":"&#39;"
+        })[c])
+      }</div>`;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = T[lang].submit;
+  }
+
+});
+
+// ====================================
+// INITIALIZATION
+// ====================================
+
+loadFormations();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(reg => reg.update())
+      .catch(error => console.log("Service worker:",error));
+  });
+}
+
+</script>
+
+</body>
+</html>
