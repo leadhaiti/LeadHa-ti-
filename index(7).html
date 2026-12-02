@@ -165,7 +165,6 @@ footer {
 <body>
 
 <header>
-  <!-- Pa gen ansyen logo sou paj piblik la -->
   <h1>LEADHAÏTI</h1>
   <p>LEAD TRAINING CENTER</p>
 
@@ -224,14 +223,12 @@ footer {
   </div>
 </section>
 
-<!-- ENGLISH EXAM -->
 <section class="card" id="exams">
   <h2>📝 Egzamen Anglè</h2>
   <p class="muted">Egzamen pratik pou teste konesans ou nan lang anglè.</p>
   <p><b>Enstriksyon:</b> Chwazi yon sèl repons pou chak kesyon, epi peze bouton pou korije a.</p>
 
   <form id="englishExam">
-
     <div class="question">
       <b>1. What is the correct greeting in the morning?</b>
       <label><input type="radio" name="q1" value="a"> Good night</label>
@@ -274,7 +271,6 @@ footer {
   <p class="muted">Sa a se yon egzamen pratik. Nòt la poko anrejistre nan dosye etidyan an.</p>
 </section>
 
-<!-- ASL -->
 <section class="card" id="asl">
   <h2>🤟 ASL Academy</h2>
   <p>Aprann American Sign Language etap pa etap. ASL gen pwòp gramè li; li diferan ak lang siy ayisyen an (LSH).</p>
@@ -284,7 +280,6 @@ footer {
   <div id="lessonList"></div>
 </section>
 
-<!-- REGISTRATION -->
 <section class="card" id="registration">
   <h2>🧑‍🎓 Enskripsyon etidyan</h2>
   <p class="muted">Ranpli tout enfòmasyon yo pou voye demann enskripsyon ou.</p>
@@ -312,7 +307,6 @@ footer {
   </form>
 </section>
 
-<!-- PAYMENT -->
 <section class="card" id="payments">
   <h2>💳 Enfòmasyon sou peman</h2>
   <p>LEADHAÏTI prevwa resevwa peman atravè mwayen sa yo:</p>
@@ -335,13 +329,11 @@ footer {
   <p class="notice">Tout peman dwe verifye manyèlman pa administrasyon LEADHAÏTI. Paj sa a poko trete peman otomatik.</p>
 </section>
 
-<!-- STUDENT ACCESS -->
 <section class="card" id="login">
   <h2>🔐 Aksè etidyan</h2>
   <p class="notice">Sistèm koneksyon sekirize a poko aktive. Nou pral konekte l apre nou fin mete sistèm kont etidyan ak modpas yo an plas.</p>
 </section>
 
-<!-- CONTACT -->
 <section class="card contact" id="contact">
   <h2>Kontakte LEADHAÏTI</h2>
 
@@ -355,7 +347,7 @@ footer {
   </p>
 
   <p><b>Adrès:</b><br>
-    Klersin 22, Ékol Kominotè Doktè Frantzi Biscette, Tabarre, Ayiti.
+    Haïti, Port-au-Prince, Tabarre
   </p>
 </section>
 
@@ -374,11 +366,9 @@ footer {
 </nav>
 
 <script>
-/* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://ocjsngsekmgcjbwaqroh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_sqzCPGRC6ZZ-ohYTjj5VvA_LJl8FJf4";
 
-/* Language selector */
 const translations = {
   ht: {
     label:"Chwazi lang",
@@ -442,7 +432,6 @@ function goTo(id) {
   document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-/* ASL MODULES */
 const modules = [
   ["Modil 1 — Alfabè ASL","Leson 1–5: A–Z, fingerspelling, eple non."],
   ["Modil 2 — Chif","Leson 6–8: 1–20, laj, lè ak kantite."],
@@ -471,7 +460,6 @@ modules.forEach(function(module) {
   lessonList.appendChild(div);
 });
 
-/* LOAD COURSES FROM SUPABASE */
 async function loadFormations() {
   const select = document.getElementById("courseSelect");
   const status = document.getElementById("registrationStatus");
@@ -514,7 +502,6 @@ async function loadFormations() {
 
 loadFormations();
 
-/* STUDENT REGISTRATION */
 document.getElementById("registrationForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
@@ -572,7 +559,6 @@ document.getElementById("registrationForm").addEventListener("submit", async fun
   }
 });
 
-/* ENGLISH PRACTICE EXAM */
 document.getElementById("englishExam").addEventListener("submit", function(event) {
   event.preventDefault();
 
@@ -620,7 +606,6 @@ document.getElementById("englishExam").addEventListener("submit", function(event
   result.textContent = message;
 });
 
-/* SERVICE WORKER */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
     navigator.serviceWorker.register("./service-worker.js")
