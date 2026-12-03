@@ -2,176 +2,221 @@
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102443">
-<meta name="description" content="LEADHAÏTI - LEAD Training Center">
-<link rel="manifest" href="manifest.json">
-<title>LEADHAÏTI | LEAD Training Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101d38">
+<title>LEAD CHAT — LEADHAÏTI</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#102443;--navy2:#18365f;--gold:#d6b24c;--gold2:#f2d98e;--paper:#f4f6fa;--ink:#18243a;--muted:#68758a;--white:#fff;--line:#e2e7ef;--green:#19734b;--red:#a83232;--shadow:0 12px 34px rgba(16,36,67,.09)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}.topbar{background:var(--navy);color:#fff;font-size:13px;padding:8px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 16px rgba(0,0,0,.06)}.headrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}.brand{font-weight:900;letter-spacing:.5px;color:var(--navy);font-size:22px}.brand span{display:block;font-size:10px;letter-spacing:2px;color:#9b7924}.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nav a{text-decoration:none;font-size:13px;font-weight:700;padding:8px 10px;border-radius:8px}.nav a:hover{background:#f1f4f8;color:var(--navy)}.lang{border:1px solid var(--line);border-radius:9px;padding:8px;background:#fff;color:var(--navy);font-weight:700}.menu{display:none;border:0;background:var(--navy);color:#fff;border-radius:8px;padding:9px 12px}.hero{background:linear-gradient(125deg,#102443,#1c416e);color:#fff;padding:65px 0 58px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(214,178,76,.25);border-radius:50%;right:-100px;top:-150px;box-shadow:0 0 0 35px rgba(214,178,76,.04),0 0 0 75px rgba(214,178,76,.03)}.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;max-width:760px;margin:12px 0}.hero p{max-width:650px;color:#e3eaf4;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:12px 18px;font-weight:800;text-decoration:none;transition:.2s}.btn.gold{background:var(--gold);color:#17243b}.btn.light{background:#fff;color:var(--navy)}.btn.outline{background:transparent;border:1px solid #cbd6e5;color:#fff}.btn.dark{background:var(--navy);color:#fff}.btn:hover{transform:translateY(-1px);filter:brightness(.97)}section{padding:54px 0;scroll-margin-top:92px}.section-head{text-align:center;max-width:720px;margin:0 auto 28px}.section-head .eyebrow{color:#9b7924}.section-head h2{font-size:clamp(25px,4vw,36px);color:var(--navy);margin:5px 0 8px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.card h3{color:var(--navy);margin:7px 0}.card p{color:var(--muted);margin:6px 0 14px}.symbol{width:43px;height:43px;border-radius:12px;background:#f8f1dc;color:#8a6818;display:grid;place-items:center;font-size:21px;font-weight:900}.tag{display:inline-block;border-radius:30px;background:#eef2f7;color:#45546a;padding:4px 10px;font-size:11px;font-weight:800}.muted{color:var(--muted)}.formbox{max-width:780px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:800;color:var(--navy)}.field input,.field select,.field textarea{width:100%;border:1px solid #ccd5e1;border-radius:9px;padding:12px;background:#fff;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #d6b24c55;border-color:var(--gold)}.notice{padding:12px 14px;border-radius:10px;background:#f4f7fb;border:1px solid var(--line);color:#45546a;font-size:13px;margin:14px 0}.status{display:none;margin-top:14px;padding:12px;border-radius:9px;font-weight:700}.status.ok{display:block;background:#e9f6ef;color:#17633f}.status.err{display:block;background:#fff0f0;color:#9b2525}.lesson{border-left:4px solid var(--gold);padding:10px 14px;background:#f8f9fc;border-radius:0 9px 9px 0;margin:10px 0}.quizq{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;background:#fff}.quizq p{font-weight:800;margin:0 0 9px}.quizq label{display:block;padding:5px 0;color:#45546a}.result{font-weight:800;padding:12px;border-radius:9px;background:#edf2f8;margin-top:12px;display:none}.payrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}.payrow:last-child{border:0}.pill{font-size:11px;background:#fff4d6;color:#7b5b10;padding:5px 9px;border-radius:20px;font-weight:800}.footer{background:#0c1c34;color:#e8edf5;padding:35px 0}.footer .brand{color:#fff}.footer p{color:#b9c5d6}.footer a{color:#f2d98e}.footgrid{display:grid;grid-template-columns:2fr 1fr;gap:24px}.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.loading{opacity:.65;pointer-events:none}
-@media(max-width:780px){.grid{grid-template-columns:1fr 1fr}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:12px 4%;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav a{padding:11px}.menu{display:block}.headrow{flex-wrap:wrap}.lang{margin-left:auto}.hero{padding:48px 0}.footgrid{grid-template-columns:1fr}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.formbox{padding:18px}.topbar .wrap{font-size:11px}.brand{font-size:19px}}
+:root{--navy:#101d38;--navy2:#17294b;--gold:#d9b45b;--cream:#f7f3e9;--white:#fff;--muted:#8b96a9;--line:#e7eaf0;--green:#1b9b70}
+*{box-sizing:border-box}body{margin:0;background:#eef1f6;color:#18243a;font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1120px;height:100dvh;min-height:600px;margin:auto;background:white;display:grid;grid-template-columns:340px 1fr;box-shadow:0 8px 40px #15213a18}
+.sidebar{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.brand{background:var(--navy);color:white;padding:19px 20px;display:flex;align-items:center;justify-content:space-between}
+.brand strong{font-size:21px;letter-spacing:1.5px}.brand small{display:block;color:#e4c979;font-size:10px;letter-spacing:2px;margin-top:4px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:#37c68e;box-shadow:0 0 0 4px #37c68e25}
+.profilebar{padding:13px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f3df9f);display:grid;place-items:center;color:var(--navy);font-weight:bold;flex:none}
+.profiletext{min-width:0;flex:1}.profiletext b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profiletext small{color:var(--muted)}
+.smallbtn{background:#f0f2f6;color:var(--navy);padding:8px 10px;border-radius:9px;font-size:12px}
+.searchwrap{padding:13px 14px 8px}.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;outline:none;background:#f8f9fb}
+.tabs{display:flex;padding:0 14px 10px;gap:7px}.tab{background:#f1f3f7;color:#526078;border-radius:9px;padding:8px 11px;font-size:12px}.tab.active{background:var(--navy);color:white}
+.list{overflow:auto;flex:1}.chatrow{width:100%;display:flex;gap:11px;padding:13px 15px;background:white;text-align:left;border-top:1px solid #f0f1f4;align-items:center}.chatrow.active{background:#f7f5ef}.chatrow .details{min-width:0;flex:1}.chatrow b{display:block;font-size:14px}.chatrow small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.emptylist{padding:25px 18px;color:var(--muted);font-size:13px;line-height:1.5}
+.main{display:flex;flex-direction:column;min-width:0;background:#f7f8fa}
+.topbar{background:white;padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;min-height:72px}
+.topbar .person{flex:1;min-width:0}.topbar b{display:block}.topbar small{color:var(--muted)}
+.actions{display:flex;gap:8px}.action{background:#f2f4f7;color:var(--navy);padding:10px 12px;border-radius:10px;font-size:12px}.action:disabled{opacity:.45;cursor:not-allowed}
+.messages{flex:1;overflow:auto;padding:22px max(16px,5%);display:flex;flex-direction:column;gap:10px;background-color:#f7f8fa;background-image:radial-gradient(#dce1e9 0.65px,transparent .65px);background-size:18px 18px}
+.welcome{margin:auto;text-align:center;max-width:390px;color:#69758a;line-height:1.6}.welcome .big{font-size:42px;margin-bottom:12px}.welcome h2{color:var(--navy);margin:0 0 8px}
+.bubble{max-width:min(75%,520px);padding:10px 13px;border-radius:15px;background:white;box-shadow:0 1px 2px #17294b12;align-self:flex-start;line-height:1.4;overflow-wrap:anywhere}
+.bubble.mine{background:#e8f2eb;align-self:flex-end;border-bottom-right-radius:4px}.bubble.theirs{border-bottom-left-radius:4px}
+.bubble time{display:block;text-align:right;font-size:10px;color:#8993a3;margin-top:5px}
+.composer{background:white;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:9px;align-items:center}
+.composer input{flex:1;min-width:0;border:1px solid var(--line);border-radius:24px;padding:13px 16px;outline:none}
+.send{background:var(--navy);color:white;border-radius:50%;width:45px;height:45px;font-size:18px}.hint{font-size:11px;color:#8993a3;text-align:center;padding:0 10px 10px;background:white}
+.overlay{position:fixed;inset:0;background:#0d1930d9;display:grid;place-items:center;padding:18px;z-index:5}
+.panel{background:white;border-radius:18px;padding:25px;width:min(430px,100%);box-shadow:0 15px 60px #0003}
+.panel h2{color:var(--navy);margin:0 0 7px}.panel p{color:#68758a;font-size:13px;line-height:1.5}
+.panel label{display:block;font-size:12px;font-weight:bold;margin:14px 0 6px}.panel input{width:100%;padding:13px;border:1px solid #dfe3eb;border-radius:10px}
+.primary{width:100%;background:var(--navy);color:white;padding:13px;border-radius:10px;margin-top:14px;font-weight:bold}.goldline{height:3px;background:var(--gold);width:55px;margin:0 0 18px}
+.status{font-size:12px;color:#b04c35;min-height:18px;margin-top:9px}.hidden{display:none!important}.notice{font-size:11px;color:#8791a2;margin-top:12px}
+@media(max-width:700px){.app{height:100dvh;min-height:0;display:block;position:relative}.sidebar{height:100%;border:0}.main{display:none;height:100%;position:absolute;inset:0}.app.chat-open .sidebar{display:none}.app.chat-open .main{display:flex}.topbar{padding:11px 12px}.actions .action{padding:9px 8px}.messages{padding:16px 12px}.bubble{max-width:86%}.brand{padding:15px 17px}.back{display:inline-block!important}.hint{font-size:10px}}
+.back{display:none;background:#f1f3f7;border-radius:9px;padding:8px 10px;color:var(--navy)}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>LEADHAÏTI · LEAD TRAINING CENTER</span><span>Tabarre, Haïti · +509 40 10 12 13</span></div></div>
-<header class="header">
- <div class="wrap headrow">
-  <a class="brand" href="#accueil" style="text-decoration:none">LEADHAÏTI<span>LEAD TRAINING CENTER</span></a>
-  <select id="language" class="lang" aria-label="Chwazi lang"><option value="ht">Kreyòl</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select>
-  <button class="menu" id="menuBtn" type="button" aria-label="Ouvri meni">☰</button>
-  <nav class="nav" id="mainNav">
-   <a href="#accueil" data-i="nav_home">Akèy</a><a href="#formations" data-i="nav_courses">Fòmasyon</a><a href="#asl">ASL</a><a href="#inscription" data-i="nav_register">Enskripsyon</a><a href="#exam" data-i="nav_exam">Egzamen</a><a href="#paiement" data-i="nav_payment">Peman</a><a href="#contact" data-i="nav_contact">Kontak</a>
-  </nav>
+<div class="app" id="app">
+ <aside class="sidebar">
+  <div class="brand"><div><strong>LEAD CHAT</strong><small>LEADHAÏTI · CONNECTE NOU</small></div><span class="dot" title="Espas chat"></span></div>
+  <div class="profilebar"><div class="avatar" id="myAvatar">L</div><div class="profiletext"><b id="myName">Kont mwen</b><small id="myPhone">Pa konekte</small></div><button class="smallbtn" id="signOutBtn">Soti</button></div>
+  <div class="searchwrap"><input class="search" id="personSearch" placeholder="Chèche yon kontak oswa nimewo..."></div>
+  <div class="tabs"><button class="tab active" id="chatsTab">Mesaj</button><button class="tab" id="newTab">Nouvo chat</button><button class="tab" id="orgTab">Òganizasyon</button></div>
+  <div class="list" id="chatList"><div class="emptylist">Konekte pou wè konvèsasyon ou yo. Pou jwenn yon moun, antre nimewo telefòn li nan rechèch la.</div></div>
+ </aside>
+ <main class="main" id="main">
+  <div class="topbar"><button class="back" id="backBtn">←</button><div class="avatar" id="activeAvatar">L</div><div class="person"><b id="activeName">LEAD CHAT</b><small id="activePhone">Chwazi yon konvèsasyon</small></div><div class="actions"><button class="action" disabled title="Apèl ap aktive nan pwochen etap la">☎ Apèl</button><button class="action" disabled title="Apèl videyo ap aktive nan pwochen etap la">▣ Videyo</button></div></div>
+  <div class="messages" id="messages"><div class="welcome"><div class="big">✦</div><h2>Byenveni nan LEAD CHAT</h2>Chwazi yon kontak oswa chèche yon moun avèk nimewo telefòn li pou kòmanse pale.</div></div>
+  <form class="composer" id="messageForm"><input id="messageInput" autocomplete="off" placeholder="Ekri yon mesaj..." disabled><button class="send" id="sendBtn" disabled aria-label="Voye mesaj">➤</button></form>
+  <div class="hint">Mesaj prive ant itilizatè LEADHAÏTI</div>
+ </main>
+</div>
+
+<div class="overlay" id="authOverlay">
+ <div class="panel">
+  <div class="goldline"></div><h2>Antre nan LEAD CHAT</h2>
+  <p>Antre nimewo telefòn ou ak kòd peyi a. Pou Ayiti, itilize +509.</p>
+  <div id="phoneStep"><label>Nimewo telefòn</label><input id="phoneInput" type="tel" placeholder="+509XXXXXXXX" autocomplete="tel"><button class="primary" id="sendOtp">Voye kòd verifikasyon</button></div>
+  <div id="otpStep" class="hidden"><label>Kòd verifikasyon SMS</label><input id="otpInput" inputmode="numeric" placeholder="Antre kòd la"><button class="primary" id="verifyOtp">Verifye epi konekte</button><button class="smallbtn" id="changePhone" style="margin-top:10px">Chanje nimewo</button></div>
+  <div class="status" id="authStatus"></div>
+  <div class="notice">Nimewo telefòn ou dwe verifye. Sèvis SMS la dwe aktive nan paramèt Supabase LEADHAÏTI.</div>
  </div>
-</header>
-<main>
-<section class="hero" id="accueil"><div class="wrap">
- <div class="eyebrow" data-i="hero_kicker">Fòmasyon · Opòtinite · Devlopman kominotè</div>
- <h1 data-i="hero_title">Aprann yon metye. Devlope kapasite w. Prepare avni w.</h1>
- <p data-i="hero_text">LEADHAÏTI mete fòmasyon pratik, aprantisaj lang ak opòtinite devlopman nan sèvis kominote a.</p>
- <div class="actions"><a class="btn gold" href="#inscription" data-i="hero_register">Enskri kounye a</a><a class="btn outline" href="#formations" data-i="hero_courses">Dekouvri fòmasyon yo</a></div>
-</div></section>
-<section id="formations"><div class="wrap">
- <div class="section-head"><div class="eyebrow">LEAD TRAINING CENTER</div><h2 data-i="courses_title">Fòmasyon nou yo</h2><p data-i="courses_text">Chwazi domèn ou vle aprann nan. Disponiblite fòmasyon yo ka varye selon sesyon an.</p></div>
- <div class="grid" id="courseGrid">
-  <article class="card"><div class="symbol">EN</div><span class="tag">Lang</span><h3>Anglè</h3><p>Kou anglè pou debutan ak lòt nivo selon sesyon an.</p><a class="btn dark" href="#inscription">Enskri</a></article>
-  <article class="card"><div class="symbol">▦</div><span class="tag">Metye</span><h3>Carrelage</h3><p>Aprann teknik pou poze mozayik ak bon metòd travay.</p><a class="btn dark" href="#inscription">Enskri</a></article>
-  <article class="card"><div class="symbol">⚡</div><span class="tag">Teknik</span><h3>Elektrisite</h3><p>Fòmasyon teknik ak pratik, selon kalandriye sant lan.</p><a class="btn dark" href="#inscription">Enskri</a></article>
-  <article class="card"><div class="symbol">❄</div><span class="tag">Teknik</span><h3>Klimatizasyon</h3><p>Entwodiksyon nan enstalasyon ak antretyen sistèm klimatizasyon.</p><a class="btn dark" href="#inscription">Enskri</a></article>
-  <article class="card"><div class="symbol">♻</div><span class="tag">Ekoloji</span><h3>Reyisitaj ak anviwònman</h3><p>Aprann sou resiklaj, pwoteksyon anviwònman ak chabon ekolojik.</p><a class="btn dark" href="#inscription">Enskri</a></article>
-  <article class="card"><div class="symbol">＋</div><span class="tag">Lòt sesyon</span><h3>Lòt fòmasyon</h3><p>Kontakte LEADHAÏTI pou konnen lòt fòmasyon ki disponib.</p><a class="btn dark" href="#contact">Kontakte nou</a></article>
- </div><p class="small" id="courseStatus" aria-live="polite"></p>
-</div></section>
-<section id="asl" style="background:#fff"><div class="wrap">
- <div class="section-head"><div class="eyebrow">ASL PROGRAM</div><h2>American Sign Language (ASL)</h2><p>Yon espas pou dekouvri kominikasyon atravè lang siy ameriken.</p></div>
- <div class="grid">
-  <article class="card"><div class="symbol">A</div><h3>Alfabè ASL</h3><p>Aprann fòm men ki reprezante lèt yo.</p><div class="lesson">Kòmanse ak pratike chak lèt dousman. Kenbe men an vizib devan kò w.</div></article>
-  <article class="card"><div class="symbol">👋</div><h3>Salitasyon</h3><p>Aprann siy debaz pou salye epi prezante tèt ou.</p><div class="lesson">Pratike siy pou bonjou, mèsi, tanpri ak orevwa avèk yon patnè.</div></article>
-  <article class="card"><div class="symbol">🤝</div><h3>Kominikasyon</h3><p>Devlope respè ak konpreyansyon nan kominikasyon enklizif.</p><div class="lesson">Gade moun k ap kominike a, rete pasyan, epi mande si ou pa konprann.</div></article>
- </div><div class="notice">Videyo ak dokiman kou ASL yo ap parèt isit la lè ekip LEADHAÏTI mete materyèl ofisyèl yo sou platfòm nan.</div>
-</div></section>
-<section id="inscription"><div class="wrap">
- <div class="section-head"><div class="eyebrow">VIN MANM LEADHAÏTI</div><h2 data-i="register_title">Fòm enskripsyon</h2><p data-i="register_text">Ranpli enfòmasyon yo pou voye demann enskripsyon ou.</p></div>
- <div class="formbox">
-  <form id="registrationForm">
-   <div class="formgrid">
-    <div class="field"><label for="fullName" data-i="name_label">Non konplè *</label><input id="fullName" name="fullName" required maxlength="120" autocomplete="name" placeholder="Non ak siyati"></div>
-    <div class="field"><label for="email">Imèl</label><input id="email" name="email" type="email" maxlength="160" autocomplete="email" placeholder="egzanp@email.com"></div>
-    <div class="field"><label for="phone" data-i="phone_label">Nimewo telefòn *</label><input id="phone" name="phone" required maxlength="30" autocomplete="tel" placeholder="+509 ..."></div>
-    <div class="field"><label for="address" data-i="address_label">Adrès *</label><input id="address" name="address" required maxlength="200" autocomplete="street-address" placeholder="Vil / komin / katye"></div>
-    <div class="field full"><label for="course" data-i="course_label">Fòmasyon ou chwazi *</label><select id="course" name="course" required><option value="">Chwazi yon fòmasyon</option><option>Anglè</option><option>Carrelage</option><option>Elektrisite</option><option>Klimatizasyon</option><option>Reyisitaj ak anviwònman</option><option>ASL</option><option>Lòt</option></select></div>
-    <div class="field full"><label for="message">Nòt (opsyonèl)</label><textarea id="message" rows="3" maxlength="500" placeholder="Ekri yon ti mesaj si sa nesesè."></textarea></div>
-   </div>
-   <div class="notice">Lè ou voye fòm sa a, enfòmasyon ou yo ap antre nan baz done enskripsyon LEADHAÏTI si koneksyon an disponib. Pa mete modpas oswa enfòmasyon bankè nan fòm sa a.</div>
-   <button class="btn dark" id="submitRegistration" type="submit" data-i="submit">Voye enskripsyon an</button>
-   <div id="registrationStatus" class="status" role="status" aria-live="polite"></div>
-  </form>
- </div>
-</div></section>
-<section id="exam" style="background:#fff"><div class="wrap">
- <div class="section-head"><div class="eyebrow">APRANTISAJ</div><h2 data-i="exam_title">Egzamen pratik – Anglè</h2><p>Teste konesans ou. Rezilta egzèsis sa a parèt sou ekran an; li poko sove nan dosye etidyan an.</p></div>
- <div class="formbox" id="quizForm">
-  <div class="quizq"><p>1. What does “Hello” mean?</p><label><input type="radio" name="q1" value="a"> Orevwa</label><label><input type="radio" name="q1" value="b"> Bonjou</label><label><input type="radio" name="q1" value="c"> Mèsi</label></div>
-  <div class="quizq"><p>2. Choose the correct sentence:</p><label><input type="radio" name="q2" value="a"> She are a student.</label><label><input type="radio" name="q2" value="b"> She am a student.</label><label><input type="radio" name="q2" value="c"> She is a student.</label></div>
-  <div class="quizq"><p>3. What is the plural of “book”?</p><label><input type="radio" name="q3" value="a"> Books</label><label><input type="radio" name="q3" value="b"> Bookes</label><label><input type="radio" name="q3" value="c"> Book</label></div>
-  <div class="quizq"><p>4. “Thank you” means:</p><label><input type="radio" name="q4" value="a"> Tanpri</label><label><input type="radio" name="q4" value="b"> Eskize m</label><label><input type="radio" name="q4" value="c"> Mèsi</label></div>
-  <div class="quizq"><p>5. Complete: I ___ from Haiti.</p><label><input type="radio" name="q5" value="a"> am</label><label><input type="radio" name="q5" value="b"> is</label><label><input type="radio" name="q5" value="c"> are</label></div>
-  <div class="actions"><button class="btn dark" type="button" id="gradeQuiz">Kalkile nòt la</button><button class="btn" style="background:#edf1f6;color:#26364e" type="button" id="resetQuiz">Rekòmanse</button></div>
-  <div id="quizResult" class="result" aria-live="polite"></div>
- </div>
-</div></section>
-<section id="espace"><div class="wrap">
- <div class="section-head"><div class="eyebrow">ESPAS ETIDYAN</div><h2>Swivi, dokiman ak anons</h2><p>Espas sa yo prepare pou devlopman pwochen etap platfòm nan.</p></div>
- <div class="grid">
-  <article class="card"><div class="symbol">▤</div><h3>Dokiman ak videyo</h3><p>Leson, fich pratik ak videyo fòmasyon ap disponib lè administrasyon an ajoute yo.</p><span class="tag">An preparasyon</span></article>
-  <article class="card"><div class="symbol">✓</div><h3>Pwogrè etidyan</h3><p>Swivi nòt, prezans ak avansman chak etidyan mande espas kont sekirize ak baz done.</p><span class="tag">An preparasyon</span></article>
-  <article class="card"><div class="symbol">▣</div><h3>Anons ak kominote</h3><p>Enfòmasyon sou nouvo sesyon ak aktivite LEADHAÏTI ap parèt lè fonksyon an konekte.</p><span class="tag">An preparasyon</span></article>
- </div>
-</div></section>
-<section id="paiement" style="background:#fff"><div class="wrap">
- <div class="section-head"><div class="eyebrow">PEMAN</div><h2 data-i="payment_title">Mwayen peman</h2><p>Opsyon peman yo prezante pou enfòmasyon. Pa gen tranzaksyon ki fèt sou paj sa a.</p></div>
- <div class="formbox">
-  <div class="payrow"><div><strong>MonCash</strong><div class="small">Peman mobil</div></div><span class="pill">Ap tann verifikasyon</span></div>
-  <div class="payrow"><div><strong>NatCash</strong><div class="small">Peman mobil</div></div><span class="pill">Ap tann verifikasyon</span></div>
-  <div class="payrow"><div><strong>Transfè UNIBANK</strong><div class="small">Detay bankè yo poko pibliye</div></div><span class="pill">Pa aktive</span></div>
-  <div class="notice">Pa voye lajan sou yon nimewo oswa kont ki pa konfime dirèkteman pa administrasyon LEADHAÏTI. Seksyon sa a poko trete peman ni verifye resi.</div>
- </div>
-</div></section>
-<section id="contact"><div class="wrap">
- <div class="section-head"><div class="eyebrow">NOU DISPONIB POU OU</div><h2 data-i="contact_title">Kontakte LEADHAÏTI</h2><p>Poze kesyon sou enskripsyon, fòmasyon oswa aktivite kominotè yo.</p></div>
- <div class="grid">
-  <article class="card"><div class="symbol">⌖</div><h3>Adrès</h3><p>Haïti, Port-au-Prince, Tabarre<br>Clercine 22, École communautaire Dr Frandy BISSRETH.</p></article>
-  <article class="card"><div class="symbol">☎</div><h3>Telefòn</h3><p><a href="tel:+50940101213">+509 40 10 12 13</a><br><a href="tel:+50934281764">+509 34 28 17 64</a></p></article>
-  <article class="card"><div class="symbol">@</div><h3 imèl>Imèl</h3><p><a href="mailto:leadhaiti75@gmail.com">leadhaiti75@gmail.com</a></p></article>
- </div>
-</div></section>
-</main>
-<footer class="footer"><div class="wrap footgrid"><div><div class="brand">LEADHAÏTI<span>LEAD TRAINING CENTER</span></div><p>Fòmasyon pwofesyonèl, re-entegrasyon sosyal ak devlopman kominotè.</p></div><div><strong>Kontak</strong><p>+509 40 10 12 13<br>+509 34 28 17 64<br><a href="mailto:leadhaiti75@gmail.com">leadhaiti75@gmail.com</a></p></div></div><div class="wrap small" style="color:#aebbd0;margin-top:22px">© <span id="year"></span> LEADHAÏTI. Tout dwa rezève.</div></footer>
+</div>
+
 <script>
-"use strict";
-const SUPABASE_URL = "https://ocjsngsekmgcjbwaqroh.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_sqzCPGRC6ZZ-ohYTjj5VvA_LJl8FJf4";
-const translations = {
- ht:{nav_home:"Akèy",nav_courses:"Fòmasyon",nav_register:"Enskripsyon",nav_exam:"Egzamen",nav_payment:"Peman",nav_contact:"Kontak",hero_kicker:"Fòmasyon · Opòtinite · Devlopman kominotè",hero_title:"Aprann yon metye. Devlope kapasite w. Prepare avni w.",hero_text:"LEADHAÏTI mete fòmasyon pratik, aprantisaj lang ak opòtinite devlopman nan sèvis kominote a.",hero_register:"Enskri kounye a",hero_courses:"Dekouvri fòmasyon yo",courses_title:"Fòmasyon nou yo",courses_text:"Chwazi domèn ou vle aprann nan. Disponiblite fòmasyon yo ka varye selon sesyon an.",register_title:"Fòm enskripsyon",register_text:"Ranpli enfòmasyon yo pou voye demann enskripsyon ou.",name_label:"Non konplè *",phone_label:"Nimewo telefòn *",address_label:"Adrès *",course_label:"Fòmasyon ou chwazi *",submit:"Voye enskripsyon an",exam_title:"Egzamen pratik – Anglè",payment_title:"Mwayen peman",contact_title:"Kontakte LEADHAÏTI"},
- fr:{nav_home:"Accueil",nav_courses:"Formations",nav_register:"Inscription",nav_exam:"Examen",nav_payment:"Paiement",nav_contact:"Contact",hero_kicker:"Formation · Opportunités · Développement communautaire",hero_title:"Apprenez un métier. Développez vos capacités. Préparez votre avenir.",hero_text:"LEADHAÏTI met la formation pratique et l’apprentissage des langues au service de la communauté.",hero_register:"S’inscrire maintenant",hero_courses:"Découvrir les formations",courses_title:"Nos formations",courses_text:"Choisissez le domaine que vous souhaitez apprendre. Les disponibilités varient selon la session.",register_title:"Formulaire d’inscription",register_text:"Remplissez les informations pour envoyer votre demande.",name_label:"Nom complet *",phone_label:"Numéro de téléphone *",address_label:"Adresse *",course_label:"Formation choisie *",submit:"Envoyer l’inscription",exam_title:"Exercice – Anglais",payment_title:"Moyens de paiement",contact_title:"Contacter LEADHAÏTI"},
- en:{nav_home:"Home",nav_courses:"Courses",nav_register:"Registration",nav_exam:"Exam",nav_payment:"Payments",nav_contact:"Contact",hero_kicker:"Training · Opportunity · Community development",hero_title:"Learn a skill. Build your abilities. Prepare for your future.",hero_text:"LEADHAÏTI provides practical training and language learning opportunities for the community.",hero_register:"Register now",hero_courses:"Explore courses",courses_title:"Our courses",courses_text:"Choose the area you want to study. Availability may vary by session.",register_title:"Registration form",register_text:"Complete the information to submit your registration request.",name_label:"Full name *",phone_label:"Phone number *",address_label:"Address *",course_label:"Selected course *",submit:"Submit registration",exam_title:"English practice exam",payment_title:"Payment methods",contact_title:"Contact LEADHAÏTI"},
- es:{nav_home:"Inicio",nav_courses:"Cursos",nav_register:"Inscripción",nav_exam:"Examen",nav_payment:"Pagos",nav_contact:"Contacto",hero_kicker:"Formación · Oportunidades · Desarrollo comunitario",hero_title:"Aprende un oficio. Desarrolla tus capacidades. Prepara tu futuro.",hero_text:"LEADHAÏTI ofrece formación práctica y oportunidades de aprendizaje de idiomas para la comunidad.",hero_register:"Inscribirse ahora",hero_courses:"Ver los cursos",courses_title:"Nuestros cursos",courses_text:"Elige el área que deseas aprender. La disponibilidad puede variar según la sesión.",register_title:"Formulario de inscripción",register_text:"Completa la información para enviar tu solicitud.",name_label:"Nombre completo *",phone_label:"Número de teléfono *",address_label:"Dirección *",course_label:"Curso elegido *",submit:"Enviar inscripción",exam_title:"Examen práctico de inglés",payment_title:"Métodos de pago",contact_title:"Contactar LEADHAÏTI"}
-};
-function setLanguage(lang){const dict=translations[lang]||translations.ht;document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(el=>{const k=el.getAttribute("data-i");if(dict[k])el.textContent=dict[k];});}
-document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
-document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
-document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
-document.getElementById("year").textContent=new Date().getFullYear();
+/*
+  KONFIGIRASYON OBLIGATWA:
+  1. Mete Project URL ak anon public key pwojè Supabase NOUVO LEADHAÏTI a.
+  2. Aktive Phone Auth + SMS provider nan Supabase.
+  3. Kreye tab/procedures SQL yo; mande m SQL LEAD CHAT la apre ou fin mete index sa a.
+  Pa janm mete service_role key nan index.html.
+*/
+const SUPABASE_URL = "METE_SUPABASE_PROJECT_URL_ISIT";
+const SUPABASE_ANON_KEY = "METE_SUPABASE_ANON_PUBLIC_KEY_ISIT";
+const hasConfig = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("METE_");
+const db = hasConfig ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-async function loadCourses(){
- const status=document.getElementById("courseStatus");
- try{
-  const res=await fetch(`${SUPABASE_URL}/rest/v1/formations?select=id,nom&order=nom.asc`,{headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":`Bearer ${SUPABASE_ANON_KEY}`}});
-  if(!res.ok)throw new Error("HTTP "+res.status);
-  const rows=await res.json();
-  if(Array.isArray(rows)&&rows.length){
-   const grid=document.getElementById("courseGrid");
-   const safeRows=rows.slice(0,18);
-   grid.innerHTML=safeRows.map((r,i)=>`<article class="card"><div class="symbol">${["✦","▦","⚡","❄","♻"][i%5]}</div><span class="tag">LEADHAÏTI</span><h3>${escapeHTML(r.nom||"Fòmasyon")}</h3><p>Fòmasyon ki anrejistre nan baz done LEADHAÏTI.</p><a class="btn dark" href="#inscription" data-course="${escapeAttr(r.nom||"")}">Enskri</a></article>`).join("");
-   grid.querySelectorAll("[data-course]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("course").value=b.getAttribute("data-course");}));
-   status.textContent="Lis fòmasyon an chaje soti nan baz done a.";
-  }else{status.textContent="Pa gen fòmasyon ki anrejistre nan baz done a pou kounye a; lis egzanp lan rete vizib.";}
- }catch(err){status.textContent="Koneksyon lis fòmasyon an pa disponib kounye a. Ou ka toujou voye demann enskripsyon ou.";}
+const $ = id => document.getElementById(id);
+let currentUser = null, activeContact = null, messageChannel = null, authPhone = "";
+const app = $("app");
+
+function status(msg){$("authStatus").textContent=msg}
+function cleanPhone(v){return v.replace(/[^\d+]/g,"").replace(/^00/,"+")}
+function initials(name){return (name||"L").trim().slice(0,1).toUpperCase()}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function timeLabel(v){return new Date(v).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
+function showError(e){console.error(e);alert(e.message||"Gen yon erè. Eseye ankò.")}
+function setMobileChat(on){app.classList.toggle("chat-open",on)}
+function requireConfig(){
+ if(!db){status("Ou dwe mete URL ak anon public key Supabase la nan kòd la anvan koneksyon an.");return false}
+ return true;
 }
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function escapeAttr(v){return escapeHTML(v).replace(/`/g,"&#96;");}
 
-document.getElementById("registrationForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const form=e.currentTarget,btn=document.getElementById("submitRegistration"),box=document.getElementById("registrationStatus");
- const data={p_nom_complet:form.fullName.value.trim(),p_email:form.email.value.trim()||null,p_telephone:form.phone.value.trim(),p_adresse:form.address.value.trim(),p_formation_nom:form.course.value.trim()};
- box.className="status";box.textContent="";
- if(!data.p_nom_complet||!data.p_telephone||!data.p_adresse||!data.p_formation_nom){box.className="status err";box.textContent="Tanpri ranpli tout chan obligatwa yo.";return;}
- btn.disabled=true;btn.textContent="Tanpri tann...";
- try{
-  const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/inscrire_etudiant`,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":`Bearer ${SUPABASE_ANON_KEY}`},body:JSON.stringify(data)});
-  const body=await res.json().catch(()=>null);
-  if(!res.ok)throw new Error(body?.message||body?.hint||body?.details||("Erè sèvè: "+res.status));
-  if(body&&body.success===false)throw new Error(body.message||"Enskripsyon an pa valide.");
-  box.className="status ok";box.textContent="Demann enskripsyon an voye avèk siksè. Kenbe telefòn ou disponib; ekip LEADHAÏTI ap kontakte ou.";
-  form.reset();
- }catch(err){
-  box.className="status err";
-  box.textContent="Enskripsyon an pa konfime. "+(err.message||"Verifye koneksyon entènèt la epi eseye ankò.");
- }finally{btn.disabled=false;btn.textContent=translations[document.getElementById("language").value]?.submit||"Voye enskripsyon an";}
-});
-const answers={q1:"b",q2:"c",q3:"a",q4:"c",q5:"a"};
-document.getElementById("gradeQuiz").addEventListener("click",()=>{
- let score=0,answered=0;Object.keys(answers).forEach(q=>{const chosen=document.querySelector(`input[name="${q}"]:checked`);if(chosen){answered++;if(chosen.value===answers[q])score++;}});
- const out=document.getElementById("quizResult");out.style.display="block";
- if(answered<5){out.textContent=`Ou reponn ${answered} sou 5 kesyon. Tanpri reponn tout kesyon yo anvan ou kalkile nòt la.`;return;}
- const pct=score*20;out.textContent=`Rezilta egzèsis la: ${score}/5 (${pct}/100). ${pct>=60?"Bravo! Ou rive nan nòt pasaj egzèsis la.":"Kontinye pratike epi eseye ankò."}`;
-});
-document.getElementById("resetQuiz").addEventListener("click",()=>{document.querySelectorAll('#quizForm input[type="radio"]').forEach(x=>x.checked=false);const out=document.getElementById("quizResult");out.style.display="none";out.textContent="";});
-loadCourses();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
+$("sendOtp").onclick=async()=>{
+ if(!requireConfig())return;
+ authPhone=cleanPhone($("phoneInput").value);
+ if(!/^\+[1-9]\d{7,14}$/.test(authPhone)){status("Mete nimewo a ak kòd peyi a, egzanp +509XXXXXXXX.");return}
+ status("N ap voye kòd la...");
+ const {error}=await db.auth.signInWithOtp({phone:authPhone});
+ if(error){status(error.message);return}
+ $("phoneStep").classList.add("hidden");$("otpStep").classList.remove("hidden");status("Kòd la voye si sèvis SMS Supabase la byen konfigire.");
+};
+$("verifyOtp").onclick=async()=>{
+ const token=$("otpInput").value.trim();
+ if(!token){status("Antre kòd SMS la.");return}
+ status("N ap verifye kòd la...");
+ const {data,error}=await db.auth.verifyOtp({phone:authPhone,token,type:"sms"});
+ if(error){status(error.message);return}
+ currentUser=data.user;await afterLogin();
+};
+$("changePhone").onclick=()=>{$("otpStep").classList.add("hidden");$("phoneStep").classList.remove("hidden");status("")};
+$("signOutBtn").onclick=async()=>{if(db)await db.auth.signOut();location.reload()};
+$("backBtn").onclick=()=>setMobileChat(false);
+
+async function afterLogin(){
+ if(!currentUser)return;
+ $("authOverlay").classList.add("hidden");
+ $("myPhone").textContent=currentUser.phone||"Kont verifye";
+ $("myName").textContent=currentUser.user_metadata?.full_name||"Manm LEADHAÏTI";
+ $("myAvatar").textContent=initials($("myName").textContent);
+ await loadChats();subscribeMessages();
+}
+async function loadChats(){
+ const {data,error}=await db.from("lead_messages").select("id,sender_id,receiver_id,body,created_at")
+ .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at",{ascending:false}).limit(300);
+ if(error){$("chatList").innerHTML='<div class="emptylist">Tab mesaj yo poko pare. Mande administratè a enstale SQL LEAD CHAT la.</div>';console.error(error);return}
+ const latest=new Map();
+ for(const m of data||[]){const other=m.sender_id===currentUser.id?m.receiver_id:m.sender_id;if(!latest.has(other))latest.set(other,m)}
+ if(!latest.size){$("chatList").innerHTML='<div class="emptylist">Ou poko gen mesaj. Peze “Nouvo chat” epi chèche nimewo yon moun ki gen kont LEADHAÏTI.</div>';return}
+ const ids=[...latest.keys()];
+ const {data:people}=await db.from("lead_profiles").select("id,display_name,phone").in("id",ids);
+ const map=new Map((people||[]).map(p=>[p.id,p]));
+ $("chatList").innerHTML="";
+ for(const [id,m] of latest){
+  const p=map.get(id)||{display_name:"Manm LEADHAÏTI",phone:""};
+  const b=document.createElement("button");b.className="chatrow";b.innerHTML=`<div class="avatar">${escapeHtml(initials(p.display_name))}</div><div class="details"><b>${escapeHtml(p.display_name)}</b><small>${escapeHtml(m.body||"Mesaj")}</small></div>`;
+  b.onclick=()=>openChat(p);$("chatList").appendChild(b);
+ }
+}
+async function findPerson(){
+ const raw=$("personSearch").value.trim();if(!raw)return;
+ if(!db||!currentUser)return;
+ const phone=cleanPhone(raw);
+ if(!phone.startsWith("+")){alert("Antre nimewo a ak kòd peyi a, egzanp +509XXXXXXXX.");return}
+ const {data,error}=await db.rpc("lead_find_user_by_phone",{phone_input:phone});
+ if(error){alert("Rechèch la poko disponib. Verifye fonksyon SQL lead_find_user_by_phone la.");console.error(error);return}
+ const person=Array.isArray(data)?data[0]:data;
+ if(!person){alert("Nou pa jwenn nimewo sa a sou LEADHAÏTI.");return}
+ if(person.id===currentUser.id){alert("Sa se nimewo pa w.");return}
+ await openChat(person);
+}
+$("personSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPerson()}});
+$("newTab").onclick=()=>{$("personSearch").focus();$("personSearch").placeholder="Antre nimewo konplè, egzanp +509XXXXXXXX";};
+$("chatsTab").onclick=()=>loadChats();
+$("orgTab").onclick=()=>alert("Espas LEADHAÏTI ORGANISATION ap mande verifikasyon wòl manm nan. N ap konekte aksè sa a nan etap administrasyon an.");
+
+async function openChat(person){
+ activeContact=person;setMobileChat(true);
+ $("activeName").textContent=person.display_name||"Manm LEADHAÏTI";
+ $("activePhone").textContent=person.phone||"Kont LEADHAÏTI";
+ $("activeAvatar").textContent=initials(person.display_name);
+ $("messageInput").disabled=false;$("sendBtn").disabled=false;
+ await loadMessages();
+}
+async function loadMessages(){
+ if(!activeContact)return;
+ const other=activeContact.id;
+ const {data,error}=await db.from("lead_messages").select("id,sender_id,receiver_id,body,created_at")
+ .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${other}),and(sender_id.eq.${other},receiver_id.eq.${currentUser.id})`)
+ .order("created_at",{ascending:true}).limit(500);
+ if(error){console.error(error);$("messages").innerHTML='<div class="welcome">Mesaj yo poko disponib. Verifye tab lead_messages ak règleman sekirite yo.</div>';return}
+ $("messages").innerHTML="";
+ for(const m of data||[])renderMessage(m);
+ $("messages").scrollTop=$("messages").scrollHeight;
+}
+function renderMessage(m){
+ const div=document.createElement("div");div.className="bubble "+(m.sender_id===currentUser.id?"mine":"theirs");
+ div.innerHTML=`${escapeHtml(m.body)}<time>${timeLabel(m.created_at)}</time>`;
+ $("messages").appendChild(div);
+}
+$("messageForm").onsubmit=async e=>{
+ e.preventDefault();const body=$("messageInput").value.trim();
+ if(!body||!activeContact)return;
+ $("sendBtn").disabled=true;
+ const {data,error}=await db.from("lead_messages").insert({sender_id:currentUser.id,receiver_id:activeContact.id,body}).select().single();
+ $("sendBtn").disabled=false;
+ if(error){showError(error);return}
+ $("messageInput").value="";renderMessage(data);$("messages").scrollTop=$("messages").scrollHeight;loadChats();
+};
+function subscribeMessages(){
+ if(messageChannel)db.removeChannel(messageChannel);
+ messageChannel=db.channel("lead-chat-live")
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"lead_messages"},payload=>{
+  const m=payload.new;
+  if(!currentUser)return;
+  if(activeContact && ((m.sender_id===currentUser.id&&m.receiver_id===activeContact.id)||(m.sender_id===activeContact.id&&m.receiver_id===currentUser.id))){
+   if(m.sender_id!==currentUser.id)renderMessage(m);
+   $("messages").scrollTop=$("messages").scrollHeight;
+  }
+  if(m.receiver_id===currentUser.id||m.sender_id===currentUser.id)loadChats();
+ }).subscribe();
+}
+async function boot(){
+ if(!hasConfig){status("Pou mete URL ak anon public key Supabase ou yo nan kòd la.");return}
+ const {data:{session}}=await db.auth.getSession();
+ if(session){currentUser=session.user;await afterLogin()}
+ db.auth.onAuthStateChange((_event,session)=>{if(session&&!currentUser){currentUser=session.user;afterLogin()}});
+}
+boot();
 </script>
 </body>
 </html>
